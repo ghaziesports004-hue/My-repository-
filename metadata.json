@@ -1,0 +1,8 @@
+{
+  "name": "Remix FS BATTLE",
+  "description": "eSports Tournament platform with matches, wallet, and admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
