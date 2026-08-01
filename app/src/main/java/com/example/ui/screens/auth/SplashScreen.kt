@@ -23,8 +23,17 @@ import kotlinx.coroutines.delay
 fun SplashScreen(navController: NavController, authViewModel: AuthViewModel) {
     val authState by authViewModel.authState.collectAsState()
 
+    LaunchedEffect(Unit) {
+        delay(3500)
+        if (navController.currentBackStackEntry?.destination?.route == Screen.Splash.route) {
+            navController.navigate(Screen.Login.route) {
+                popUpTo(Screen.Splash.route) { inclusive = true }
+            }
+        }
+    }
+
     LaunchedEffect(authState) {
-        delay(1500) // Small delay for splash effect
+        delay(1200) // Small delay for splash effect
         when (authState) {
             is AuthState.Authenticated -> {
                 navController.navigate(Screen.Dashboard.route) {
@@ -36,12 +45,7 @@ fun SplashScreen(navController: NavController, authViewModel: AuthViewModel) {
                     popUpTo(Screen.Splash.route) { inclusive = true }
                 }
             }
-            is AuthState.Unauthenticated -> {
-                navController.navigate(Screen.Login.route) {
-                    popUpTo(Screen.Splash.route) { inclusive = true }
-                }
-            }
-            is AuthState.Error -> {
+            is AuthState.Unauthenticated, is AuthState.Error -> {
                 navController.navigate(Screen.Login.route) {
                     popUpTo(Screen.Splash.route) { inclusive = true }
                 }

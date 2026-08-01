@@ -97,14 +97,18 @@ object NotificationHelper {
                     return@addSnapshotListener
                 }
                 for (dc in snapshot.documentChanges) {
-                    if (dc.type == DocumentChange.Type.ADDED) {
-                        val title = dc.document.getString("title") ?: "New Tournament Match"
-                        val entryFee = dc.document.getLong("entryFee") ?: 0
-                        sendNotification(
-                            appContext,
-                            "🔥 New Match Available!",
-                            "$title - Entry Fee: $entryFee Coins. Join now & win!"
-                        )
+                    try {
+                        if (dc.type == DocumentChange.Type.ADDED) {
+                            val title = dc.document.getString("title") ?: "New Tournament Match"
+                            val entryFee = dc.document.get("entryFee")?.toString()?.toLongOrNull() ?: 0L
+                            sendNotification(
+                                appContext,
+                                "🔥 New Match Available!",
+                                "$title - Entry Fee: $entryFee Coins. Join now & win!"
+                            )
+                        }
+                    } catch (err: Exception) {
+                        Log.e("NotificationHelper", "Error processing match change: ${err.message}")
                     }
                 }
             }
@@ -117,13 +121,17 @@ object NotificationHelper {
                     return@addSnapshotListener
                 }
                 for (dc in snapshot.documentChanges) {
-                    if (dc.type == DocumentChange.Type.ADDED) {
-                        val catName = dc.document.getString("name") ?: "New Category"
-                        sendNotification(
-                            appContext,
-                            "🎮 New Category Added!",
-                            "Explore new matches in $catName category."
-                        )
+                    try {
+                        if (dc.type == DocumentChange.Type.ADDED) {
+                            val catName = dc.document.getString("name") ?: "New Category"
+                            sendNotification(
+                                appContext,
+                                "🎮 New Category Added!",
+                                "Explore new matches in $catName category."
+                            )
+                        }
+                    } catch (err: Exception) {
+                        Log.e("NotificationHelper", "Error processing category change: ${err.message}")
                     }
                 }
             }
@@ -136,13 +144,17 @@ object NotificationHelper {
                     return@addSnapshotListener
                 }
                 for (dc in snapshot.documentChanges) {
-                    if (dc.type == DocumentChange.Type.ADDED) {
-                        val title = dc.document.getString("title") ?: "Special Announcement"
-                        sendNotification(
-                            appContext,
-                            "📢 FS Battle Announcement",
-                            title
-                        )
+                    try {
+                        if (dc.type == DocumentChange.Type.ADDED) {
+                            val title = dc.document.getString("title") ?: "Special Announcement"
+                            sendNotification(
+                                appContext,
+                                "📢 FS Battle Announcement",
+                                title
+                            )
+                        }
+                    } catch (err: Exception) {
+                        Log.e("NotificationHelper", "Error processing slider change: ${err.message}")
                     }
                 }
             }

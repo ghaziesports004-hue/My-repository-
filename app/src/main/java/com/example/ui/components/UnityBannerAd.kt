@@ -17,34 +17,39 @@ fun UnityBannerAd() {
     AndroidView(
         modifier = Modifier.fillMaxWidth(),
         factory = { context ->
-            UnityAdsManager.initialize(context)
-            val activity = context.findActivity()
-            if (activity != null) {
-                BannerView(activity, UnityAdsManager.PLACEMENT_BANNER, UnityBannerSize(320, 50)).apply {
-                    listener = object : BannerView.IListener {
-                        override fun onBannerLoaded(bannerAdView: BannerView) {
-                            Log.d("UnityAdsBanner", "Banner Loaded")
-                        }
+            try {
+                UnityAdsManager.initialize(context)
+                val activity = context.findActivity()
+                if (activity != null) {
+                    BannerView(activity, UnityAdsManager.PLACEMENT_BANNER, UnityBannerSize(320, 50)).apply {
+                        listener = object : BannerView.IListener {
+                            override fun onBannerLoaded(bannerAdView: BannerView) {
+                                Log.d("UnityAdsBanner", "Banner Loaded")
+                            }
 
-                        override fun onBannerShown(bannerAdView: BannerView) {
-                            Log.d("UnityAdsBanner", "Banner Shown")
-                        }
+                            override fun onBannerShown(bannerAdView: BannerView) {
+                                Log.d("UnityAdsBanner", "Banner Shown")
+                            }
 
-                        override fun onBannerFailedToLoad(bannerAdView: BannerView, errorInfo: BannerErrorInfo) {
-                            Log.e("UnityAdsBanner", "Banner Failed to Load: ${errorInfo.errorMessage}")
-                        }
+                            override fun onBannerFailedToLoad(bannerAdView: BannerView, errorInfo: BannerErrorInfo) {
+                                Log.e("UnityAdsBanner", "Banner Failed to Load: ${errorInfo.errorMessage}")
+                            }
 
-                        override fun onBannerClick(bannerAdView: BannerView) {
-                            Log.d("UnityAdsBanner", "Banner Clicked")
-                        }
+                            override fun onBannerClick(bannerAdView: BannerView) {
+                                Log.d("UnityAdsBanner", "Banner Clicked")
+                            }
 
-                        override fun onBannerLeftApplication(bannerAdView: BannerView) {
-                            Log.d("UnityAdsBanner", "Banner Left App")
+                            override fun onBannerLeftApplication(bannerAdView: BannerView) {
+                                Log.d("UnityAdsBanner", "Banner Left App")
+                            }
                         }
+                        load()
                     }
-                    load()
+                } else {
+                    View(context)
                 }
-            } else {
+            } catch (e: Exception) {
+                Log.e("UnityBannerAd", "BannerView creation error: ${e.message}")
                 View(context)
             }
         }

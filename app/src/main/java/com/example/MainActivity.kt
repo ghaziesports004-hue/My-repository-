@@ -43,14 +43,26 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         
         // Initialize Unity Ads SDK smoothly
-        UnityAdsManager.initialize(applicationContext)
+        try {
+            UnityAdsManager.initialize(applicationContext)
+        } catch (e: Exception) {
+            android.util.Log.e("MainActivity", "UnityAds init error: ${e.message}")
+        }
         
         // Setup Notification Channel & Listener
-        NotificationHelper.createNotificationChannel(applicationContext)
-        NotificationHelper.startRealtimeMatchListener(applicationContext)
+        try {
+            NotificationHelper.createNotificationChannel(applicationContext)
+            NotificationHelper.startRealtimeMatchListener(applicationContext)
+        } catch (e: Exception) {
+            android.util.Log.e("MainActivity", "NotificationHelper init error: ${e.message}")
+        }
         
         // Ask for Notification Permission on launch for Android 13+ (API 33+)
-        checkAndRequestNotificationPermission()
+        try {
+            checkAndRequestNotificationPermission()
+        } catch (e: Exception) {
+            android.util.Log.e("MainActivity", "Permission check error: ${e.message}")
+        }
         
         enableEdgeToEdge()
         setContent {
